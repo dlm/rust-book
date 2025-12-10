@@ -1,7 +1,8 @@
 # Rust book
 
 This folder contains code samples from working though Steve Klabnik and Carlos
-Nichols "The rust Programming Language" (2nd edition).
+Nichols [ The rust Programming Language (2nd
+edition)](https://doc.rust-lang.org/book/).
 
 
 ## Chapter 1, 2, 3
@@ -115,4 +116,17 @@ It is because r3 is till in scope in the println! line, but, when we break the
 println into two lines, r3 is out of scope and so because there are no more
 references in scope we can go back to using s1
 
+### 4.3 Slices
+
+This section introduced slices via strings.  We worked though the problem of
+finding the first word in a string.  We started off by taking `&String` as
+input and producing an uint that had the index of the first space `b' '`.  The
+author explains why that is a terrible idea by demonstrating how one can clear
+the string and then have a meaningless index.  Next, we we migrated our
+solution to use a string slice and demonstrate how that same error would be
+caught by the compiler with the new solution.
+
+Overall, nothing too crazy here, slices are similar to slices in other
+languages, with the addition of ownership rules.  I played around with the
+examples but found I have a ways to go to get comfortable.
 
