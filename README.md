@@ -130,3 +130,15 @@ Overall, nothing too crazy here, slices are similar to slices in other
 languages, with the addition of ownership rules.  I played around with the
 examples but found I have a ways to go to get comfortable.
 
+### 5.1 Defining and Instantiating Structs
+
+Overall, nothing too interesting in this section.  It defines the syntax of
+structs and a little about how the fields interact with ownership.  It seems
+that most of the more interesting aspects use a feature called "lifetimes",
+which will be covered in section 10. One item of note was that if on
+moves some fields of a struct only those fields are invalid for future use.
+That seems a little like a foot gun that one needs to keep aware of.
+
+
+
+
