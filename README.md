@@ -163,3 +163,31 @@ struct that we are implementing the methods for.  We also learned that for the
 first argument, we can use `&self` in place of `self: &Self`.  After, I played
 around a little more to do some examples in which we mutably borrow ownership
 of self and double the width and double the width.   Pretty neat.
+
+### 6.1 Enums
+
+This section introduces enums.  Overall, I found it pretty straight forward.
+Probably the most interesting thing is that we can create an enum where the
+data for each value of the enum is different.  For example
+
+```rust
+struct Ipv4Addr { a: u8, b: u8, c: u8, d: u8 }
+struct Ipv6Addr { addr: String }
+enum IpAddr {
+    V4(Ipv4Addr),
+    V6(Ipv6Addr),
+}
+```
+
+Which is kind of neat because.  I have no idea if it is a good idea, but it
+would allow for "getting below" an abstraction if needed.  That is different in
+that in go, the closes way that I can think of for simulating something like
+this is with interfaces, a "tag" function and type casting, but that would be
+pretty messy.
+
+### 6.2 Match based control flow
+
+This section introduces how do control flow using match.  It is pretty straight
+forward in that you evaluate the arm for enum that matches the input. It is
+nothing that I have not seen in other languages before but the examples were
+fun to play with.
