@@ -139,6 +139,27 @@ which will be covered in section 10. One item of note was that if on
 moves some fields of a struct only those fields are invalid for future use.
 That seems a little like a foot gun that one needs to keep aware of.
 
+### 5.2 Structs examples
 
+This sections goes though and example of using structs.  We start off my
+representing a struct as two variables, width and height and then compute its
+area.  We make the observation that this is a terrible design because there is
+nothing that connects these two values. Next, we represent the rectangle as a
+tuple which is better but still identify that it is easy to swap the width and
+height.  Finally, we use a struct to represent the rectangle.  We pass the
+rectangle into a function that uses the fields to compute the area.
 
+### 5.3 Methods
 
+In the previous section, we added a function that takes as input a rectangle
+and returns the area.  This is neat, but it would be nice if we could organize
+our code a little better so that it is easier to figure out what one does with
+the rectangle.  In this section, we learn about how we can use `impl` blocks so
+that we can add methods to stucts.  We run though a few examples for `area`,
+`can_hold`.  In addition, I added a `max_side` for fun.
+
+We learned that in the block we can use `Self` as an alias for the name of the
+struct that we are implementing the methods for.  We also learned that for the
+first argument, we can use `&self` in place of `self: &Self`.  After, I played
+around a little more to do some examples in which we mutably borrow ownership
+of self and double the width and double the width.   Pretty neat.
