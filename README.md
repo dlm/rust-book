@@ -191,3 +191,37 @@ This section introduces how do control flow using match.  It is pretty straight
 forward in that you evaluate the arm for enum that matches the input. It is
 nothing that I have not seen in other languages before but the examples were
 fun to play with.
+
+### 6.3 Concise Control Flow
+
+This section introduces the if ... let syntax.  The idea is that it if we have some code like
+
+```rust
+let config_max = Some(3u8);
+match config_max {
+    Some(max) => println!("The maximum is configured to be {max}"),
+    _ => (),
+}
+```
+
+We can rewrite to avoid the "else do nothing" as follows:
+
+```rust
+let config_max = Some(3u8);
+if let Some(max) = config_max {
+     println!("The maximum is configured to be {max}")
+}
+```
+
+We explored a few examples of when this is useful as well as a "early exit"
+pattern (observe the else at the end).
+
+```rust
+fn early_exit_on_non_quarter(coin: Coin) -> Option<String> {
+    let Coin::Quarter(state) = coin else {
+        return None;
+    };
+
+    // ...
+}
+```
