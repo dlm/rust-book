@@ -225,3 +225,48 @@ fn early_exit_on_non_quarter(coin: Coin) -> Option<String> {
     // ...
 }
 ```
+
+## Chapter 7
+
+### 7.1 Packages and Crates
+
+This section introduces crates.  It describes two types of crates the *binary
+crate* and the *library crate*.  A binary crate which is a compiled program. It
+has a `main.rs` as an entry point. A library crate is a library and has a
+lib.rs as an entry point.  It defines a package, which is a collection of one
+or more crates.  The Cargo.toml file defines how to build the crates.  The
+package can contain many binary crates but only one library crate and must
+contain at least one crate.  Cargo uses some implicit rules to know which files
+to pass to rustc.  The chapter ends with an aside that mentions how to have
+multiple binary crates in a package.  It didn't provide much information on how
+to do that, but I went ahead and created it in `my-project`.
+
+### 7.2 Control Scope and Privacy with Modules
+
+This section walks though two projects that use modules.  The first uses a
+garden example.  I implemented this and experimented with the code, but found
+that the example and description didn't help much with leaning.  The second
+used a restaurant analogy to create a library package.  Similarly, I
+implemented the code and played with it a little, but didn't find it to be very
+informative.  One thing that was interesting though was that the book gave the
+module tree for the library create.  That was somewhat informative.  One item
+to keep in mind was that all these crates were implicitly in a module named
+"crate"., which is called the *crate root*.
+
+### 7.3 Paths for Referring to an Item in the Module Tree
+
+This section went though a lot of the mechanics of importing modules.  We can
+import via an absolute path or a relative path.  For an absolute path, we start
+with the crate name, which for a local crate is `crate` and for a dependency is
+the name of the crate.  For a relative path we import from the current module
+and use either super (that is the parent), self (that is the current module) or
+an identifier.  I could not tell the difference between using `self` or
+omitting self and just putting the identifier.  I suspect it is yet another
+unneeded complexity of the language.
+
+Next the section goes on to use and explain the pub keyword, provide some
+examples of it and they lay out an annoyingly inconsistent set of rules for how
+the keyword is used that do make it more ergonomic to use in practice, but are
+annoying inconsistent. But for short, we use pub it exports only the item that
+we described as public (not it's children).  That is, except for a enum, in
+that case, it's children are automatically exported.
