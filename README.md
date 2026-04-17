@@ -270,3 +270,64 @@ the keyword is used that do make it more ergonomic to use in practice, but are
 annoying inconsistent. But for short, we use pub it exports only the item that
 we described as public (not it's children).  That is, except for a enum, in
 that case, it's children are automatically exported.
+
+### 7.4 Bringing Paths into Scope with the `use` keyword
+
+This section explains how to use the `use` keyword to bring paths into scope.
+We learned a few quirks of conventions, saw how to make aliases with the `use X
+as Y` syntax.  The section concludes with some sytatic sugar for bringing items
+into scope.  For example, if we have many imports from the same module:
+
+```rust
+use std::cmp::Ordering;
+use std::io;
+use std::io::Write;
+```
+
+we could import it as:
+
+```rust
+use std::{cmp::Ordering, io, io::Write};
+```
+
+or
+
+```rust
+use std::cmp::Ordering;
+use std::io::{self, Write};
+```
+
+We can also use globs like `use std::collections::*;` but it seems like similar
+to python, that would make it hard to determine what is coming from where.
+
+
+For a symbols with structure:
+```rust
+mod x {
+    pub mod y {
+        pub fn z(){}
+        struct W{}
+    }
+}
+```
+When importing, the convention is that for the functions, we import the parent
+of the function but the actual struct.  The exception is that if the struct
+conflicts (for example `std::fmt::Result` and `std::io::Result`) we
+differentiate with the parent.  Again... why not make it simple and just import
+parents.  Yes we still have conflicts, but with nesting that would always be a
+problem.
+
+### 7.5 Separating Modules into Different Files
+
+This section describes how to break up the modules into multiple files.  Using the symbol structure defined in the previous section, (assuming it is in `src/lib.rs`, we could restructure as:
+```rust
+// file src/x.rs
+pub mod y;
+```
+
+```rust
+// file src/x/y.rs
+pub fn z() {}
+struct W{}
+```
+
